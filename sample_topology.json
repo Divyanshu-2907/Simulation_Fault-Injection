@@ -1,0 +1,105 @@
+{
+  "topology_name": "Sample Network",
+  "devices": [
+    {
+      "device_id": "R1",
+      "device_type": "router",
+      "ip_address": "192.168.1.1",
+      "mac_address": "00:11:22:33:44:01",
+      "interfaces": ["eth0", "eth1"],
+      "mtu": 1500,
+      "ospf_area": "0.0.0.0",
+      "ospf_priority": 1
+    },
+    {
+      "device_id": "R2",
+      "device_type": "router",
+      "ip_address": "192.168.1.2",
+      "mac_address": "00:11:22:33:44:02",
+      "interfaces": ["eth0", "eth1"],
+      "mtu": 1500,
+      "ospf_area": "0.0.0.0",
+      "ospf_priority": 1
+    },
+    {
+      "device_id": "S1",
+      "device_type": "switch",
+      "ip_address": "192.168.1.10",
+      "mac_address": "00:11:22:33:44:10",
+      "interfaces": ["eth0", "eth1", "eth2"],
+      "mtu": 1500,
+      "ospf_area": "0.0.0.0",
+      "ospf_priority": 1
+    },
+    {
+      "device_id": "H1",
+      "device_type": "endpoint",
+      "ip_address": "192.168.1.100",
+      "mac_address": "00:11:22:33:44:64",
+      "interfaces": ["eth0"],
+      "mtu": 1500,
+      "ospf_area": "0.0.0.0",
+      "ospf_priority": 1
+    },
+    {
+      "device_id": "H2",
+      "device_type": "endpoint",
+      "ip_address": "192.168.1.101",
+      "mac_address": "00:11:22:33:44:65",
+      "interfaces": ["eth0"],
+      "mtu": 1500,
+      "ospf_area": "0.0.0.0",
+      "ospf_priority": 1
+    }
+  ],
+  "links": [
+    {
+      "source": "R1",
+      "target": "S1",
+      "link_id": "R1-S1",
+      "bandwidth": 1000,
+      "delay": 1.0,
+      "status": "UP",
+      "mtu": 1500
+    },
+    {
+      "source": "R2",
+      "target": "S1",
+      "link_id": "R2-S1",
+      "bandwidth": 1000,
+      "delay": 1.0,
+      "status": "UP",
+      "mtu": 1500
+    },
+    {
+      "source": "H1",
+      "target": "S1",
+      "link_id": "H1-S1",
+      "bandwidth": 100,
+      "delay": 0.1,
+      "status": "UP",
+      "mtu": 1500
+    },
+    {
+      "source": "H2",
+      "target": "S1",
+      "link_id": "H2-S1",
+      "bandwidth": 100,
+      "delay": 0.1,
+      "status": "UP",
+      "mtu": 1500
+    }
+  ],
+  "link_bandwidths": {
+    "R1-S1": 1000,
+    "R2-S1": 1000,
+    "H1-S1": 100,
+    "H2-S1": 100
+  },
+  "link_delays": {
+    "R1-S1": 1.0,
+    "R2-S1": 1.0,
+    "H1-S1": 0.1,
+    "H2-S1": 0.1
+  }
+}
